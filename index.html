@@ -69,9 +69,32 @@ if (typeof ExcelJS === 'undefined') {
     font-weight: 800;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 7px;
     margin-right: 4px;
     white-space: nowrap;
+  }
+  .brand-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 2px solid rgba(255, 255, 255, 0.82);
+    background: #fef9c3;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+    flex-shrink: 0;
+    display: block;
+  }
+  .gm-brand-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: center 30%;
+    border: 1.5px solid rgba(255, 255, 255, 0.8);
+    background: #fef9c3;
+    flex-shrink: 0;
+    display: block;
   }
   .badge-local {
     font-size: 10px;
@@ -1194,7 +1217,8 @@ if (typeof ExcelJS === 'undefined') {
   <div class="nav-bar">
     <div class="nav-left">
       <div class="brand">
-        <span>🏫 신학년 분반 프로그램</span>
+        <img class="brand-avatar" src="https://raw.githubusercontent.com/ddotti-class/new_class/main/Gemini_Generated_Image_b79635d3901259ea.png" alt="또띠쌤 프로필" onerror="handleAvatarError(this)">
+        <span>신학년 분반 프로그램</span>
         <span class="badge-local">100% 로컬</span>
       </div>
       <button class="tab-btn active" id="tab-setup" onclick="switchView('setup')">1. 분반작업 (설정)</button>
@@ -1600,7 +1624,8 @@ if (typeof ExcelJS === 'undefined') {
             <div style="font-size:11px; color:#64748b; font-weight:700; margin-bottom:6px;">▲ 상단 메뉴 바 (어느 화면에서나 저장·불러오기 가능)</div>
             <div class="gm-mock-bar">
               <div style="display:flex; align-items:center; gap:6px;">
-                <span style="font-weight:800;">🏫 신학년 분반 프로그램</span>
+                <img class="gm-brand-avatar" src="https://raw.githubusercontent.com/ddotti-class/new_class/main/Gemini_Generated_Image_b79635d3901259ea.png" alt="또띠쌤 프로필" onerror="handleAvatarError(this)">
+                <span style="font-weight:800;">신학년 분반 프로그램</span>
                 <span class="gm-chip gm-chip-green" style="border-radius:999px; font-size:9.5px;">100% 로컬</span>
               </div>
               <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
@@ -2234,6 +2259,16 @@ let togetherRules = [];
 let historyStack = [];
 let selectedStudentId = null;
 let linkedFileHandle = null; // File System Access API 핸들 (USB 폴더 덮어쓰기용)
+
+function handleAvatarError(img) {
+  if (!img) return;
+  if (!img.dataset.fallbackTried) {
+    img.dataset.fallbackTried = '1';
+    img.src = './Gemini_Generated_Image_b79635d3901259ea.png';
+  } else {
+    img.style.display = 'none';
+  }
+}
 
 function showToast(msg) {
   const el = document.getElementById('toast');
