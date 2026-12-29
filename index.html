@@ -329,6 +329,115 @@ if (typeof ExcelJS === 'undefined') {
     font-weight: 600;
   }
 
+  .note-kw-bar {
+    margin-top: 7px;
+    padding: 7px 11px;
+    background: #f0fdf4;
+    border: 1.5px solid #86efac;
+    border-radius: 6px;
+    font-size: 11.8px;
+    color: #14532d;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .note-kw-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .note-kw-label {
+    font-weight: 800;
+    color: #166534;
+    white-space: nowrap;
+  }
+  .note-kw-input {
+    flex: 1;
+    min-width: 180px;
+    padding: 4px 8px;
+    border: 1.5px solid #4ade80;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    color: #0f172a;
+    font-family: inherit;
+  }
+  .note-kw-input:focus {
+    outline: none;
+    border-color: #15803d;
+    box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18);
+  }
+  .note-kw-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.2px;
+    font-weight: 700;
+    color: #166534;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .note-kw-preview {
+    font-size: 11px;
+    color: #15803d;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .kw-prev-pill {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #166534;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+  }
+  .kw-prev-pill.other {
+    background: #fef3c7;
+    border-color: #fcd34d;
+    color: #92400e;
+  }
+  .note-dot {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #0d9488;
+    border: 1px solid rgba(255,255,255,0.9);
+    pointer-events: none;
+  }
+  .note-dot.other {
+    background: #d97706;
+  }
+  .sc-kw-row {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-wrap: wrap;
+    font-size: 9.5px;
+    font-weight: 700;
+  }
+  .sc-kw-pill {
+    background: #ccfbf1;
+    color: #115e59;
+    border: 1px solid #5eead4;
+    padding: 0 4px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .sc-kw-pill.other {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #fcd34d;
+  }
+
   .radio-row {
     display: flex;
     align-items: center;
@@ -1400,6 +1509,19 @@ if (typeof ExcelJS === 'undefined') {
             </div>
             <span class="gender-start-hint">※ 가출석부 출력 시 적용 (성별별 전출 예정자는 각 성별 끝번 배치)</span>
           </div>
+          <div class="note-kw-bar">
+            <div class="note-kw-top">
+              <span class="note-kw-label">🏷️ 비고 균등배분 키워드</span>
+              <input type="text" id="noteKeywords" class="note-kw-input" value="다문화, 복지" placeholder="쉼표(,)로 구분 (예: 다문화, 복지, 학부모예민, 민원)" oninput="renderNoteKeywordPreview()">
+              <label class="note-kw-chk" title="위 키워드 외에 비고1~3에 다른 정성 정보(학부모예민, 알레르기 등)가 적힌 학생도 한 반에 몰리지 않게 균등 배분합니다.">
+                <input type="checkbox" id="balanceOtherNotes" checked onchange="renderNoteKeywordPreview()">
+                그 외 비고 학생도 균등 배분
+              </label>
+            </div>
+            <div class="note-kw-preview" id="noteKwPreview">
+              <span>※ 학교 사정에 맞게 쉼표(,)로 키워드를 자유롭게 추가·수정하세요. (비고1~3에서 자동 감지)</span>
+            </div>
+          </div>
           <div class="note-red">
             ✓ <b>Full name based</b> : 성과 이름이 모두 같아야 동명이인 처리 &nbsp;|&nbsp;
             ✓ <b>First name based</b> : 이름만 같아도 동명이인 처리
@@ -1433,7 +1555,7 @@ if (typeof ExcelJS === 'undefined') {
             <div class="action-row">
               <button class="excel-big-btn primary-go" onclick="runAutoAssign(false, true)">기초 분반작업 → 2단계 이동</button>
               <div class="action-desc">
-                ✓ <b>남녀 석차 기본배정(남 +1, 여 +2)</b>을 바탕으로, 기본 틀을 최대한 유지하며 <b>특수(적은 반)·생활·부진·전출(많은 반)·동명이인·분반/합반</b>을 최소 조정 후<br>
+                ✓ <b>남녀 석차 기본배정(남 +1, 여 +2)</b>을 바탕으로, 기본 틀을 최대한 유지하며 <b>특수(적은 반)·생활·부진·전출(많은 반)·비고 키워드(다문화·복지 등)·동명이인·분반/합반</b>을 최소 조정 후<br>
                 ✓ <b>2단계 전자칠판 포스트잇 조정 화면</b>으로 이동합니다.
               </div>
             </div>
@@ -1557,6 +1679,7 @@ if (typeof ExcelJS === 'undefined') {
         <span class="legend-item"><span class="swatch swatch-multi"></span>복수조건</span>
         <span class="legend-item"><span class="same-name-legend">파란색 이름</span> 동명이인</span>
         <span class="legend-item"><span style="background:#334155;color:#fff;font-size:9px;padding:1px 4px;border-radius:3px;">전출</span> 전출예정</span>
+        <span class="legend-item" title="좌측 상단 점: 초록=지정 비고 키워드 / 주황=기타 비고 기재 (마우스를 올리면 내용 표시)"><span style="width:7px;height:7px;border-radius:50%;background:#0d9488;display:inline-block;"></span>비고키워드</span>
       </div>
       <div class="tip-box">
         💡 포스트잇 클릭 → 다른 학생 클릭 시 <b>맞교환</b> · 반 제목/빈 여백 클릭 시 <b>이동</b>
@@ -1705,7 +1828,8 @@ if (typeof ExcelJS === 'undefined') {
                   • <b>번호배정 방식:</b> <code>남녀구분 없음</code>(가나다 통합 1번~) 또는 <code>남녀구분</code> 선택. <span class="txt-blue">남녀구분 선택 시 아래에 남자·여자 시작번호 입력칸</span>이 나타납니다. (예: 남 1번~, 여 51번~)<br>
                   • <b>동명이인 구분:</b> <code>First name based</code>(이름만 같아도 표시) / <code>Full name based</code>(성+이름 모두 같을 때).<br>
                   • <b>평가항목 수:</b> 반별 엑셀에 표시할 평가 점수 칸 개수(1~10개).<br>
-                  • <b>분반 원칙(남/여):</b> 각 반 남·여 1등이 배정될 기본 신반(기본값: <b>남 +1</b>, <b>여 +2</b>).
+                  • <b>분반 원칙(남/여):</b> 각 반 남·여 1등이 배정될 기본 신반(기본값: <b>남 +1</b>, <b>여 +2</b>).<br>
+                  • <b>비고 균등배분 키워드:</b> <code>다문화, 복지</code> 등 학교 사정에 맞는 키워드를 쉼표로 입력하면 비고1~3에서 자동 감지해 반별로 고르게 나누어 줍니다. (<b>그 외 비고 학생도 균등 배분</b> 체크 시 학부모예민 등 기타 비고 학생도 고르게 분산)
                 </div>
               </div>
             </div>
@@ -1930,10 +2054,12 @@ if (typeof ExcelJS === 'undefined') {
                 <div class="gm-sub-label">01 / 자동 분반 우선 원칙</div>
                 <div class="gm-sub-title">기본 석차 규칙 유지 + 정밀 균형 조정</div>
                 <div class="gm-sub-text">
-                  1. <b>석차 기본 배정:</b> 남 1등은 자기반+1, 여 1등은 자기반+2부터 순환 배정하여 성적을 고르게 나눕니다.<br>
-                  2. <b>특수·생활·부진 균등:</b> 개별 인원뿐 아니라 복수조건 포함 합계까지 고르게 분산합니다.<br>
-                  3. <b>특수아동(1) 배려:</b> 총원 균형(최대 1명 차)을 깨지 않는 선에서 인원이 적은 반에 우선 배치합니다.<br>
-                  4. <b>전출예정생 배치:</b> 총원이 많은 반에 우선 배치해 전출 후 반별 인원이 최대한 같아지도록 맞춥니다.
+                  1. <b>석차 구간 보호 & 기본 배정:</b> 남 1등은 자기반+1, 여 1등은 자기반+2부터 순환 배정하며, 같은 구반·성별의 같은 석차 구간(1~신반 수 등, 예: 1·3등)이 한 반에 겹치지 않도록 같은 구간 안에서만 우선 조정합니다.<br>
+                  2. <b>동명이인 우선 분리:</b> 설정한 기준(이름/성+이름)에 따라 동명이인을 서로 다른 반으로 우선 배치합니다.<br>
+                  3. <b>특수·생활·부진 균등:</b> 개별 인원뿐 아니라 복수조건 포함 합계까지 고르게 분산합니다.<br>
+                  4. <b>특수아동(1) 배려:</b> 총원 균형(최대 1명 차)을 깨지 않는 선에서 인원이 적은 반에 우선 배치합니다.<br>
+                  5. <b>전출예정생 배치:</b> 총원이 많은 반에 우선 배치해 전출 후 반별 인원이 최대한 같아지도록 맞춥니다.<br>
+                  6. <b>비고 키워드 균등:</b> 설정한 비고 키워드(다문화·복지·학부모예민 등)와 기타 비고 기재 학생도 반별로 골고루 분산하며, 하단 요약 카드에서 반별 인원을 바로 확인할 수 있습니다.
                 </div>
               </div>
               <hr class="gm-hr" style="margin:0;">
@@ -2294,6 +2420,69 @@ function getSameNameMode() { return document.getElementById('sameNameMode').valu
 function getShiftBoy() { const v = parseInt(document.getElementById('shiftBoy')?.value, 10); return isNaN(v) ? 1 : v; }
 function getShiftGirl() { const v = parseInt(document.getElementById('shiftGirl')?.value, 10); return isNaN(v) ? 2 : v; }
 
+function getNoteKeywordsRaw() {
+  return document.getElementById('noteKeywords')?.value ?? '다문화, 복지';
+}
+
+function getNoteKeywordsList() {
+  const raw = getNoteKeywordsRaw();
+  const seen = new Set();
+  const list = [];
+  raw.split(/[,，\n]/).forEach(part => {
+    const t = part.trim();
+    const n = t.replace(/\s+/g, '').toLowerCase();
+    if (t && !seen.has(n)) {
+      seen.add(n);
+      list.push(t);
+    }
+  });
+  return list;
+}
+
+function getBalanceOtherNotes() {
+  const el = document.getElementById('balanceOtherNotes');
+  return el ? !!el.checked : true;
+}
+
+function getStudentNoteText(s) {
+  return [s.note1, s.note2, s.note3].map(v => String(v || '').trim()).filter(Boolean).join(' ');
+}
+
+function matchStudentNoteKeywords(s, kwList) {
+  const rawText = getStudentNoteText(s);
+  const normText = rawText.replace(/\s+/g, '').toLowerCase();
+  const flags = kwList.map(kw => {
+    const kn = kw.replace(/\s+/g, '').toLowerCase();
+    return (kn && normText.includes(kn)) ? 1 : 0;
+  });
+  const hasKw = flags.some(v => v === 1);
+  const hasOther = rawText.length > 0 && !hasKw;
+  return { rawText, flags, hasKw, hasOther };
+}
+
+function renderNoteKeywordPreview() {
+  const el = document.getElementById('noteKwPreview');
+  if (!el) return;
+  const kwList = getNoteKeywordsList();
+  const balOther = getBalanceOtherNotes();
+  if (!students.length) {
+    el.innerHTML = `<span>※ 학교 사정에 맞게 쉼표(,)로 키워드를 자유롭게 추가·수정하세요. (비고1~3에서 자동 감지)</span>`;
+    return;
+  }
+  const counts = new Array(kwList.length).fill(0);
+  let otherCnt = 0;
+  students.forEach(s => {
+    const m = matchStudentNoteKeywords(s, kwList);
+    m.flags.forEach((v, i) => { counts[i] += v; });
+    if (m.hasOther) otherCnt++;
+  });
+  const pills = kwList.map((kw, i) => `<span class="kw-prev-pill">${kw}: ${counts[i]}명</span>`);
+  if (balOther) {
+    pills.push(`<span class="kw-prev-pill other">기타 비고: ${otherCnt}명</span>`);
+  }
+  el.innerHTML = `<span style="font-weight:800;">감지 현황:</span> ` + (pills.length ? pills.join('') : '<span>지정 키워드 없음</span>');
+}
+
 function getOldClasses() {
   const fromConfig = classRows.map(r => r.oldName.trim()).filter(Boolean);
   const fromStudents = [...new Set(students.map(s => s.oldClassName))];
@@ -2471,6 +2660,7 @@ function renderUploadStatus() {
   if (!students.length) {
     textEl.textContent = '아직 업로드된 파일이 없습니다.';
     pillsEl.innerHTML = '';
+    renderNoteKeywordPreview();
     return;
   }
   const byOld = {};
@@ -2479,6 +2669,7 @@ function renderUploadStatus() {
   const totalGirl = students.filter(s => s.gender === '여').length;
   textEl.innerHTML = `총 <b>${students.length}명</b> (남 ${totalBoy} / 여 ${totalGirl}) 로드 완료`;
   pillsEl.innerHTML = Object.entries(byOld).map(([cls, cnt]) => `<span class="pill">${cls}: ${cnt}명</span>`).join('');
+  renderNoteKeywordPreview();
 }
 
 /* =========================================================================
@@ -2499,6 +2690,8 @@ function buildSavePayload() {
       sameNameMode: getSameNameMode(),
       shiftBoy: getShiftBoy(),
       shiftGirl: getShiftGirl(),
+      noteKeywords: getNoteKeywordsRaw(),
+      balanceOtherNotes: getBalanceOtherNotes(),
       classRows
     },
     students,
@@ -2519,6 +2712,8 @@ function applyLoadedPayload(data) {
   document.getElementById('sameNameMode').value = data.config.sameNameMode || 'first';
   if (data.config.shiftBoy !== undefined) document.getElementById('shiftBoy').value = String(data.config.shiftBoy);
   if (data.config.shiftGirl !== undefined) document.getElementById('shiftGirl').value = String(data.config.shiftGirl);
+  if (data.config.noteKeywords !== undefined) document.getElementById('noteKeywords').value = data.config.noteKeywords;
+  if (data.config.balanceOtherNotes !== undefined) document.getElementById('balanceOtherNotes').checked = !!data.config.balanceOtherNotes;
   const radio = document.querySelector(`input[name="numMode"][value="${data.config.numMode || 'mixed'}"]`);
   if (radio) radio.checked = true;
   if (data.config.boyStartNum !== undefined) document.getElementById('boyStartNum').value = data.config.boyStartNum;
@@ -3768,6 +3963,9 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
   const N = students.length;
   const shiftBoy = getShiftBoy();   // 기본 +1 (1반 남 1등 -> 나반, 2등 -> 다반)
   const shiftGirl = getShiftGirl(); // 기본 +2 (1반 여 1등 -> 다반, 2등 -> 라반)
+  const kwList = getNoteKeywordsList();
+  const M = kwList.length;
+  const balOtherNotes = getBalanceOtherNotes();
 
   // 설정 화면의 구학급 순서(1반=0, 2반=1, ...)를 그대로 기준 인덱스로 사용
   const allOldOrder = getOldClasses();
@@ -3775,26 +3973,34 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
   allOldOrder.forEach((oc, i) => oldIdxMap[normKey(oc)] = i);
   const numOld = allOldOrder.length;
 
-  // 구반×성별별 재학생 석차 순번(baseRankStay: 1등, 2등, ...) 산출
+  // 구반×성별별 석차(rankAll) 및 재학생 석차 순번(baseRankStay) + 석차 구간(tier = floor((rank-1)/K)) 산출
   const byOGForRank = {};
   students.forEach((s, idx) => {
     const k = `${normKey(s.oldClassName)}_${s.gender}`;
     if (!byOGForRank[k]) byOGForRank[k] = [];
     byOGForRank[k].push({ idx, s });
   });
+  const rankAll = new Array(N).fill(1);
   const baseRankStay = new Array(N).fill(0);
+  let maxTier = 0;
   Object.values(byOGForRank).forEach(arr => {
     arr.sort((a, b) => (a.s.rankInOld || 999) - (b.s.rankInOld || 999) || (b.s.score || 0) - (a.s.score || 0) || a.s.oldNum - b.s.oldNum);
     let seq = 0;
-    arr.forEach(({ idx, s }) => {
+    arr.forEach(({ idx, s }, pos) => {
+      rankAll[idx] = pos + 1;
       if (!s.transfer) {
         seq++;
         baseRankStay[idx] = seq;
       }
+      const t = Math.floor(pos / K);
+      if (t > maxTier) maxTier = t;
     });
   });
+  const numTiers = maxTier + 1;
+  const numOG = numOld * 2;
+  const numOGT = numOG * numTiers;
 
-  // 학생 인덱스화 + 원본 석차 규칙 기준 기본 배정 반(baseCls) 기록
+  // 학생 인덱스화 + 원본 석차 규칙 기준 기본 배정 반(baseCls) + 석차 구간(ogtIdx) + 비고 키워드 감지
   const items = students.map((s, idx) => {
     const c1 = s.c1 ? 1 : 0;
     const c2 = s.c2 ? 1 : 0;
@@ -3803,25 +4009,34 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
     const spCnt = c1 + c2 + c3;
     const oIdx = oldIdxMap[normKey(s.oldClassName)] ?? 0;
     const isBoy = s.gender === '남' ? 1 : 0;
+    const ogIdx = oIdx * 2 + (isBoy ? 0 : 1);
     const shift = isBoy ? shiftBoy : shiftGirl;
-    // 재학생은 (구반순번 + 남+1/여+2 + (석차-1)) % K 로 정확히 기본 배정
     const baseCls = !tr ? ((oIdx + shift + (baseRankStay[idx] - 1)) % K + K) % K : -1;
+    const tier = Math.floor((rankAll[idx] - 1) / K); // 0: 1~K등, 1: (K+1)~2K등, ...
+    const ogtIdx = ogIdx * numTiers + tier;
+
+    const nm = matchStudentNoteKeywords(s, kwList);
     return {
       idx,
       key: s.key,
       s,
       oldIdx: oIdx,
       isBoy,
-      ogIdx: oIdx * 2 + (isBoy ? 0 : 1),
+      ogIdx,
+      tier,
+      ogtIdx,
       c1, c2, c3,
       c1Stay: (c1 && !tr) ? 1 : 0, // 재학 특수아동 (적은 인원 반 우선)
       spAny: spCnt > 0 ? 1 : 0,    // 특수·생활·부진 실인원 (중복 제외)
       spCnt,                       // 특수+생활+부진 항목 총합 (중복 포함)
       tr,
       stay: 1 - tr,                // 전출 후 잔류 인원 기여분
-      rank: s.rankInOld || 0,
+      rank: s.rankInOld || rankAll[idx],
       baseCls,
-      nameKey: getSameNameKey(s.name)
+      nameKey: getSameNameKey(s.name),
+      kw: nm.flags,                // 지정 비고 키워드별 매칭 배열
+      kwAny: nm.hasKw ? 1 : 0,     // 지정 비고 키워드 1개 이상 해당 여부
+      otherNote: (balOtherNotes && nm.hasOther) ? 1 : 0 // 그 외 비고 기재 여부
     };
   });
 
@@ -3837,16 +4052,23 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
   });
 
   // 전체 합계 계산
-  const ogTot = new Array(numOld * 2).fill(0);
+  const ogTot = new Array(numOG).fill(0);
   const oldTot = new Array(numOld).fill(0);
+  const ogtTot = new Array(numOGT).fill(0);
+  const kwTot = new Array(M).fill(0);
   let totBoy = 0, totGirl = 0, totC1 = 0, totC2 = 0, totC3 = 0, totSpAny = 0, totSpCnt = 0, totTr = 0;
+  let totKwAny = 0, totOtherNote = 0;
   items.forEach(it => {
     ogTot[it.ogIdx]++;
     oldTot[it.oldIdx]++;
+    ogtTot[it.ogtIdx]++;
     if (it.isBoy) totBoy++; else totGirl++;
     totC1 += it.c1; totC2 += it.c2; totC3 += it.c3;
     totSpAny += it.spAny; totSpCnt += it.spCnt;
     totTr += it.tr;
+    totKwAny += it.kwAny;
+    totOtherNote += it.otherNote;
+    for (let j = 0; j < M; j++) kwTot[j] += it.kw[j];
   });
   const totStay = N - totTr;
 
@@ -3884,26 +4106,46 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
   const groupList = Object.values(groupMap);
   const multiGroups = groupList.filter(g => g.length > 1);
   const singleAll = [];
+  const singleByOGT = {}; // 같은 (구반, 성별, 석차구간 1~K등)끼리 그룹
   const singleByOG = {};
   const singleByG = { 0: [], 1: [] };
   groupList.forEach(g => {
     if (g.length === 1) {
       const it = g[0];
       singleAll.push(it.idx);
+      if (!singleByOGT[it.ogtIdx]) singleByOGT[it.ogtIdx] = [];
+      singleByOGT[it.ogtIdx].push(it.idx);
       if (!singleByOG[it.ogIdx]) singleByOG[it.ogIdx] = [];
       singleByOG[it.ogIdx].push(it.idx);
       singleByG[it.isBoy].push(it.idx);
     }
   });
+  const ogtKeysList = Object.keys(singleByOGT);
   const ogKeysList = Object.keys(singleByOG);
 
-  // 가중치: 기본 석차 배정(+1/+2)을 최대한 지키되(W_DEV_BASE),
-  // 분반/합반 · 구반×성별 균등 · 총원(최대 1명 차) · 특수/생활/부진 균등 · 특수(적은 반) · 전출(많은 반/전출후 균등) · 동명이인 · 성적균형 필요 시 최소 조정
+  // 가중치 우선순위 체계:
+  // 1. 분반/합반 필수 규칙 (1e9)
+  // 2. 구반×성별 인원 균등 (5e6) · 구반 전체(3e6) · 신반 총원(2.5e6) · 남녀 성비(2e6)
+  // 3. 구반×성별×석차구간(1~K등, K+1~2K등...) 반별 최대 1명 제한 (1.8e6) -> 1등·3등 같은 반 원천 차단!
+  // 4. 동명이인 서로 다른 반 우선 분리 (1.25e6) -> 동명이인 수 <= 신반 수이면 0건 목표!
+  // 5. 특수·생활·부진 실인원/총합/항목별 균등 (7e5~9.5e5)
+  // 6. 전출 후 잔류 인원 균등(6.5e5) · 특수아동 적은 반(2.6e5/1.4e5) · 전출 많은 반(8e4)
+  // 7. 비고 지정 키워드(다문화·복지 등 5.5e4) · 기타 비고(2.0e4)
+  // 8. 반별 순위평균 균형(6000) · 기본 석차배정 유지(2200)
+  const W_OGT_HARD = 1.8e6;
+  const W_OGT_VAR = 9e4;
+  const W_DUP_PAIR = 1.25e6;
   const W_C1_TOT = 2.6e5;
   const W_C1_STAY = 1.4e5;
   const W_TR_TOT = 8e4;
-  const W_DEV_BASE = 2200; // 기본 배정 반 이탈 페널티 (불필요한 이동 방지)
-  const W_RANK_VAR = 3500; // 순위 평균 분산 가중치 (성적 균등 유지)
+  const W_KW_HARD = 5.5e4;
+  const W_KW_VAR = 5e3;
+  const W_KW_ANY_HARD = 4.0e4;
+  const W_KW_ANY_VAR = 4e3;
+  const W_OTHER_HARD = 2.0e4;
+  const W_OTHER_VAR = 2.5e3;
+  const W_RANK_VAR = 6000;
+  const W_DEV_BASE = 2200;
 
   function cellSpreadCost(x, total, hardW, varW) {
     const f = Math.floor(total / K);
@@ -3928,7 +4170,7 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
 
   function makeState(assign) {
     const st = {
-      assign,
+      assign: [...assign],
       tot: new Array(K).fill(0),
       boy: new Array(K).fill(0),
       girl: new Array(K).fill(0),
@@ -3941,9 +4183,13 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
       tr: new Array(K).fill(0),
       stay: new Array(K).fill(0),
       rsum: new Array(K).fill(0),
-      og: Array.from({ length: numOld * 2 }, () => new Array(K).fill(0)),
+      og: Array.from({ length: numOG }, () => new Array(K).fill(0)),
       old: Array.from({ length: numOld }, () => new Array(K).fill(0)),
-      nm: Array.from({ length: K }, () => new Array(numNameKeys).fill(0))
+      ogt: Array.from({ length: numOGT }, () => new Array(K).fill(0)),
+      nm: Array.from({ length: K }, () => new Array(numNameKeys).fill(0)),
+      kw: Array.from({ length: M }, () => new Array(K).fill(0)),
+      kwAny: new Array(K).fill(0),
+      otherNote: new Array(K).fill(0)
     };
     for (let i = 0; i < N; i++) {
       const it = items[i];
@@ -3961,7 +4207,11 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
       st.rsum[k] += it.rank;
       st.og[it.ogIdx][k]++;
       st.old[it.oldIdx][k]++;
+      st.ogt[it.ogtIdx][k]++;
       st.nm[k][it.nkIdx]++;
+      for (let j = 0; j < M; j++) st.kw[j][k] += it.kw[j];
+      st.kwAny[k] += it.kwAny;
+      st.otherNote[k] += it.otherNote;
     }
     return st;
   }
@@ -3972,7 +4222,7 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
       const [a, b] = sepPairs[i];
       if (st.assign[a] === st.assign[b]) cost += 1e9;
     }
-    for (let i = 0; i < numOld * 2; i++) {
+    for (let i = 0; i < numOG; i++) {
       if (ogTot[i] > 0) cost += arraySpreadCost(st.og[i], ogTot[i], 5e6, 2e5);
     }
     for (let i = 0; i < numOld; i++) {
@@ -3981,6 +4231,21 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
     cost += arraySpreadCost(st.tot, N, 2.5e6, 6e4);
     cost += arraySpreadCost(st.boy, totBoy, 2e6, 5e4);
     cost += arraySpreadCost(st.girl, totGirl, 2e6, 5e4);
+
+    // 같은 구반·성별의 같은 석차 구간(1~K등, K+1~2K등...) 중복 방지
+    for (let i = 0; i < numOGT; i++) {
+      if (ogtTot[i] > 0) cost += arraySpreadCost(st.ogt[i], ogtTot[i], W_OGT_HARD, W_OGT_VAR);
+    }
+
+    // 동명이인 서로 다른 반 우선 분리
+    let dups = 0;
+    for (let k = 0; k < K; k++) {
+      const arr = st.nm[k];
+      for (let j = 0; j < numNameKeys; j++) {
+        if (arr[j] > 1) dups += (arr[j] * (arr[j] - 1)) / 2;
+      }
+    }
+    cost += dups * W_DUP_PAIR;
 
     cost += arraySpreadCost(st.spAny, totSpAny, 9.5e5, 5.5e4);
     cost += arraySpreadCost(st.spCnt, totSpCnt, 9.5e5, 5.5e4);
@@ -3996,14 +4261,12 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
       cost += W_C1_STAY * st.stay[k] * st.c1Stay[k];
     }
 
-    let dups = 0;
-    for (let k = 0; k < K; k++) {
-      const arr = st.nm[k];
-      for (let j = 0; j < numNameKeys; j++) {
-        if (arr[j] > 1) dups += (arr[j] * (arr[j] - 1)) / 2;
-      }
+    // 비고 지정 키워드별 균등 + 키워드 총합 균등 + 그 외 비고 균등
+    for (let j = 0; j < M; j++) {
+      if (kwTot[j] > 0) cost += arraySpreadCost(st.kw[j], kwTot[j], W_KW_HARD, W_KW_VAR);
     }
-    cost += dups * 12000;
+    if (totKwAny > 0) cost += arraySpreadCost(st.kwAny, totKwAny, W_KW_ANY_HARD, W_KW_ANY_VAR);
+    if (totOtherNote > 0) cost += arraySpreadCost(st.otherNote, totOtherNote, W_OTHER_HARD, W_OTHER_VAR);
 
     let sumMean = 0;
     const means = new Array(K);
@@ -4067,6 +4330,16 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
       delta += diffPair(st.boy, dB, totBoy, 2e6, 5e4);
       delta += diffPair(st.girl, -dB, totGirl, 2e6, 5e4);
     }
+    if (a.ogtIdx !== b.ogtIdx) {
+      delta += diffPair(st.ogt[a.ogtIdx], -1, ogtTot[a.ogtIdx], W_OGT_HARD, W_OGT_VAR);
+      delta += diffPair(st.ogt[b.ogtIdx], 1, ogtTot[b.ogtIdx], W_OGT_HARD, W_OGT_VAR);
+    }
+    if (a.nkIdx !== b.nkIdx) {
+      const pairDelta = (cb, ca) => (ca * (ca - 1) - cb * (cb - 1)) / 2;
+      const na1 = st.nm[k1][a.nkIdx], na2 = st.nm[k2][a.nkIdx];
+      const nb1 = st.nm[k1][b.nkIdx], nb2 = st.nm[k2][b.nkIdx];
+      delta += (pairDelta(na1, na1 - 1) + pairDelta(na2, na2 + 1) + pairDelta(nb1, nb1 + 1) + pairDelta(nb2, nb2 - 1)) * W_DUP_PAIR;
+    }
 
     delta += diffPair(st.spAny, b.spAny - a.spAny, totSpAny, 9.5e5, 5.5e4);
     delta += diffPair(st.spCnt, b.spCnt - a.spCnt, totSpCnt, 9.5e5, 5.5e4);
@@ -4088,12 +4361,13 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
       delta += W_C1_STAY * (newCS - oldCS);
     }
 
-    if (a.nkIdx !== b.nkIdx) {
-      const pairDelta = (cb, ca) => (ca * (ca - 1) - cb * (cb - 1)) / 2;
-      const na1 = st.nm[k1][a.nkIdx], na2 = st.nm[k2][a.nkIdx];
-      const nb1 = st.nm[k1][b.nkIdx], nb2 = st.nm[k2][b.nkIdx];
-      delta += (pairDelta(na1, na1 - 1) + pairDelta(na2, na2 + 1) + pairDelta(nb1, nb1 + 1) + pairDelta(nb2, nb2 - 1)) * 12000;
+    for (let j = 0; j < M; j++) {
+      if (kwTot[j] > 0) {
+        delta += diffPair(st.kw[j], b.kw[j] - a.kw[j], kwTot[j], W_KW_HARD, W_KW_VAR);
+      }
     }
+    if (totKwAny > 0) delta += diffPair(st.kwAny, b.kwAny - a.kwAny, totKwAny, W_KW_ANY_HARD, W_KW_ANY_VAR);
+    if (totOtherNote > 0) delta += diffPair(st.otherNote, b.otherNote - a.otherNote, totOtherNote, W_OTHER_HARD, W_OTHER_VAR);
 
     const dR = b.rank - a.rank;
     if (dR !== 0) {
@@ -4144,6 +4418,11 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
     delta += diffMove(st.tot, 1, N, 2.5e6, 6e4);
     if (a.isBoy) delta += diffMove(st.boy, 1, totBoy, 2e6, 5e4);
     else delta += diffMove(st.girl, 1, totGirl, 2e6, 5e4);
+    delta += diffMove(st.ogt[a.ogtIdx], 1, ogtTot[a.ogtIdx], W_OGT_HARD, W_OGT_VAR);
+
+    const pairDelta = (cb, ca) => (ca * (ca - 1) - cb * (cb - 1)) / 2;
+    const na1 = st.nm[k1][a.nkIdx], na2 = st.nm[k2][a.nkIdx];
+    delta += (pairDelta(na1, na1 - 1) + pairDelta(na2, na2 + 1)) * W_DUP_PAIR;
 
     delta += diffMove(st.spAny, a.spAny, totSpAny, 9.5e5, 5.5e4);
     delta += diffMove(st.spCnt, a.spCnt, totSpCnt, 9.5e5, 5.5e4);
@@ -4166,9 +4445,13 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
     delta += W_C1_TOT * ((nt1 * nc1s1 + nt2 * nc1s2) - (t1 * c1s1 + t2 * c1s2));
     delta += W_C1_STAY * ((ns1 * nc1s1 + ns2 * nc1s2) - (s1 * c1s1 + s2 * c1s2));
 
-    const pairDelta = (cb, ca) => (ca * (ca - 1) - cb * (cb - 1)) / 2;
-    const na1 = st.nm[k1][a.nkIdx], na2 = st.nm[k2][a.nkIdx];
-    delta += (pairDelta(na1, na1 - 1) + pairDelta(na2, na2 + 1)) * 12000;
+    for (let j = 0; j < M; j++) {
+      if (kwTot[j] > 0) {
+        delta += diffMove(st.kw[j], a.kw[j], kwTot[j], W_KW_HARD, W_KW_VAR);
+      }
+    }
+    if (totKwAny > 0) delta += diffMove(st.kwAny, a.kwAny, totKwAny, W_KW_ANY_HARD, W_KW_ANY_VAR);
+    if (totOtherNote > 0) delta += diffMove(st.otherNote, a.otherNote, totOtherNote, W_OTHER_HARD, W_OTHER_VAR);
 
     let sumM = 0;
     for (let k = 0; k < K; k++) sumM += st.tot[k] ? st.rsum[k] / st.tot[k] : 0;
@@ -4210,7 +4493,14 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
     st.rsum[k1] -= a.rank; st.rsum[k2] += a.rank;
     st.og[a.ogIdx][k1]--; st.og[a.ogIdx][k2]++;
     st.old[a.oldIdx][k1]--; st.old[a.oldIdx][k2]++;
+    st.ogt[a.ogtIdx][k1]--; st.ogt[a.ogtIdx][k2]++;
     st.nm[k1][a.nkIdx]--; st.nm[k2][a.nkIdx]++;
+    for (let j = 0; j < M; j++) {
+      st.kw[j][k1] -= a.kw[j];
+      st.kw[j][k2] += a.kw[j];
+    }
+    st.kwAny[k1] -= a.kwAny; st.kwAny[k2] += a.kwAny;
+    st.otherNote[k1] -= a.otherNote; st.otherNote[k2] += a.otherNote;
   }
 
   function applySwap(st, aIdx, bIdx) {
@@ -4220,6 +4510,87 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
     applyMove(st, bIdx, k1);
   }
 
+  function localDescend(st) {
+    for (let step = 0; step < 100; step++) {
+      let bestAction = null;
+      let bestD = -1e-4;
+
+      // 2A: 같은 (구반, 성별, 석차구간 1~K등) 내 1:1 맞교환 최우선 -> 성적대 쏠림(1·3등 같은 반 등) 원천 방지!
+      for (let ti = 0; ti < ogtKeysList.length; ti++) {
+        const arr = singleByOGT[ogtKeysList[ti]];
+        for (let i = 0; i < arr.length; i++) {
+          for (let j = i + 1; j < arr.length; j++) {
+            const d = swapDelta(st, arr[i], arr[j]);
+            if (d < bestD) { bestD = d; bestAction = ['swap', arr[i], arr[j]]; }
+          }
+        }
+      }
+
+      // 2B: 같은 (구반, 성별) 내 다른 석차 구간 스왑 (구간 중복이 없을 때만 채택됨)
+      for (let oi = 0; oi < ogKeysList.length; oi++) {
+        const arr = singleByOG[ogKeysList[oi]];
+        for (let i = 0; i < arr.length; i++) {
+          for (let j = i + 1; j < arr.length; j++) {
+            if (items[arr[i]].ogtIdx === items[arr[j]].ogtIdx) continue;
+            const d = swapDelta(st, arr[i], arr[j]);
+            if (d < bestD) { bestD = d; bestAction = ['swap', arr[i], arr[j]]; }
+          }
+        }
+      }
+
+      // 2C: 단일 학생 이동
+      for (let i = 0; i < singleAll.length; i++) {
+        const idx = singleAll[i];
+        const curK = st.assign[idx];
+        for (let k2 = 0; k2 < K; k2++) {
+          if (k2 === curK) continue;
+          const d = moveDelta(st, idx, k2);
+          if (d < bestD) { bestD = d; bestAction = ['move', idx, k2]; }
+        }
+      }
+
+      // 2D: 같은 성별 구반 교차 스왑 (위 방법으로 해소 안 되는 큰 불균형일 때만)
+      if (!bestAction || bestD > -5e4) {
+        for (let g = 0; g <= 1; g++) {
+          const arr = singleByG[g];
+          for (let i = 0; i < arr.length; i++) {
+            for (let j = i + 1; j < arr.length; j++) {
+              if (items[arr[i]].oldIdx === items[arr[j]].oldIdx) continue;
+              const d = swapDelta(st, arr[i], arr[j]);
+              if (d < bestD) { bestD = d; bestAction = ['swap', arr[i], arr[j]]; }
+            }
+          }
+        }
+      }
+
+      if (!bestAction) break;
+      if (bestAction[0] === 'swap') applySwap(st, bestAction[1], bestAction[2]);
+      else applyMove(st, bestAction[1], bestAction[2]);
+    }
+
+    // 2E: 합반 그룹 전체 이동 검토
+    if (multiGroups.length > 0) {
+      let baseCost = totalCostOf(st);
+      multiGroups.forEach(grp => {
+        const curK = st.assign[grp[0].idx];
+        let bestK = curK, bestTry = baseCost;
+        for (let tryK = 0; tryK < K; tryK++) {
+          if (tryK === curK) continue;
+          const tryAssign = [...st.assign];
+          grp.forEach(it => tryAssign[it.idx] = tryK);
+          const tc = totalCostOf(makeState(tryAssign));
+          if (tc < bestTry - 1e-4) { bestTry = tc; bestK = tryK; }
+        }
+        if (bestK !== curK) {
+          grp.forEach(it => st.assign[it.idx] = bestK);
+          st = makeState(st.assign);
+          baseCost = bestTry;
+        }
+      });
+    }
+    return st;
+  }
+
   // =========================================================================
   // 1단계: 기본 석차 순환 배정 (남: 자기반 +1부터, 여: 자기반 +2부터)
   // =========================================================================
@@ -4227,104 +4598,119 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
   items.forEach(it => {
     if (!it.tr) initAssign[it.idx] = it.baseCls;
   });
-  // 합반 그룹은 그룹 내 첫 재학생의 기본 반으로 일단 통일
   multiGroups.forEach(grp => {
     const anchor = grp.find(it => it.baseCls >= 0)?.baseCls ?? 0;
     grp.forEach(it => initAssign[it.idx] = anchor);
   });
 
-  let st = makeState(initAssign);
-
-  // 전출예정(단독) 학생은 기본 배정된 재학생 틀 위에서 최적 반(많은 반/전출후 균등)으로 초기 배치
+  const baseSt = makeState(initAssign);
   items.forEach(it => {
     if (it.tr && groupMap[find(it.idx)].length === 1) {
-      const curK = st.assign[it.idx];
+      const curK = baseSt.assign[it.idx];
       let bestK = curK, bestD = 0;
       for (let k2 = 0; k2 < K; k2++) {
         if (k2 === curK) continue;
-        const d = moveDelta(st, it.idx, k2);
+        const d = moveDelta(baseSt, it.idx, k2);
         if (d < bestD) { bestD = d; bestK = k2; }
       }
-      if (bestK !== curK) applyMove(st, it.idx, bestK);
+      if (bestK !== curK) applyMove(baseSt, it.idx, bestK);
     }
   });
 
   // =========================================================================
-  // 2단계: 기본 배정을 최대한 유지하면서 최소 조정 (Steepest-Descent)
+  // 2단계: 기본 배정에서 시작하는 정밀 조정 + 동명이인·불균형 탈출 재탐색
   // =========================================================================
-  for (let step = 0; step < 80; step++) {
-    let bestAction = null;
-    let bestD = -1e-4;
+  let bestSt = localDescend(makeState(baseSt.assign));
+  let bestCost = totalCostOf(bestSt);
 
-    // 2A: 같은 구반×성별 내 1:1 맞교환 (기본 구반·성별 구조를 건드리지 않고 특수/생활/부진/동명이인 조정)
-    for (let oi = 0; oi < ogKeysList.length; oi++) {
-      const arr = singleByOG[ogKeysList[oi]];
-      for (let i = 0; i < arr.length; i++) {
-        for (let j = i + 1; j < arr.length; j++) {
-          const d = swapDelta(st, arr[i], arr[j]);
-          if (d < bestD) { bestD = d; bestAction = ['swap', arr[i], arr[j]]; }
-        }
+  function hasRemainingImbalance(st) {
+    for (let k = 0; k < K; k++) {
+      for (let j = 0; j < numNameKeys; j++) {
+        if (st.nm[k][j] > 1) return true;
       }
     }
-
-    // 2B: 단일 학생 이동 (전출생 많은 반 / 특수아동 적은 반 / 총원 미세 조정)
-    for (let i = 0; i < singleAll.length; i++) {
-      const idx = singleAll[i];
-      const curK = st.assign[idx];
-      for (let k2 = 0; k2 < K; k2++) {
-        if (k2 === curK) continue;
-        const d = moveDelta(st, idx, k2);
-        if (d < bestD) { bestD = d; bestAction = ['move', idx, k2]; }
-      }
+    const checkArrs = [st.c1, st.c2, st.c3, st.spAny, st.spCnt];
+    for (let j = 0; j < M; j++) {
+      if (kwTot[j] > 0) checkArrs.push(st.kw[j]);
     }
-
-    // 2C: 같은 성별 구반 교차 스왑 (위 두 방법으로 해소 안 되는 큰 불균형일 때만)
-    if (!bestAction || bestD > -5e4) {
-      for (let g = 0; g <= 1; g++) {
-        const arr = singleByG[g];
-        for (let i = 0; i < arr.length; i++) {
-          for (let j = i + 1; j < arr.length; j++) {
-            if (items[arr[i]].oldIdx === items[arr[j]].oldIdx) continue;
-            const d = swapDelta(st, arr[i], arr[j]);
-            if (d < bestD) { bestD = d; bestAction = ['swap', arr[i], arr[j]]; }
-          }
-        }
+    for (let a = 0; a < checkArrs.length; a++) {
+      const arr = checkArrs[a];
+      let mn = arr[0], mx = arr[0];
+      for (let k = 1; k < K; k++) {
+        if (arr[k] < mn) mn = arr[k];
+        if (arr[k] > mx) mx = arr[k];
       }
+      if (mx - mn > 1) return true;
     }
-
-    if (!bestAction) break;
-    if (bestAction[0] === 'swap') applySwap(st, bestAction[1], bestAction[2]);
-    else applyMove(st, bestAction[1], bestAction[2]);
+    return false;
   }
 
-  // 2D: 합반 그룹 전체 이동 검토
-  if (multiGroups.length > 0) {
-    let baseCost = totalCostOf(st);
-    multiGroups.forEach(grp => {
-      const curK = st.assign[grp[0].idx];
-      let bestK = curK, bestTry = baseCost;
-      for (let tryK = 0; tryK < K; tryK++) {
-        if (tryK === curK) continue;
-        const tryAssign = [...st.assign];
-        grp.forEach(it => tryAssign[it.idx] = tryK);
-        const tc = totalCostOf(makeState(tryAssign));
-        if (tc < bestTry - 1e-4) { bestTry = tc; bestK = tryK; }
+  // 국소 최적해 탈출을 위한 같은 석차구간 내 2~3단계 타깃 스왑 재탐색 (최대 12회)
+  const ogtMultiArrs = ogtKeysList.map(k => singleByOGT[k]).filter(arr => arr.length >= 2);
+  let rng = 20260301;
+  const nextRand = () => {
+    rng = (rng * 1664525 + 1013904223) >>> 0;
+    return rng / 4294967296;
+  };
+
+  for (let trial = 0; trial < 12; trial++) {
+    if (!hasRemainingImbalance(bestSt) && trial >= 2) break;
+    const cur = makeState(trial % 2 === 1 ? bestSt.assign : baseSt.assign);
+
+    const kickPool = [];
+    for (let i = 0; i < N; i++) {
+      if (groupMap[find(i)].length !== 1) continue;
+      const it = items[i];
+      const k = cur.assign[i];
+      let flagged = false;
+      if (cur.nm[k][it.nkIdx] > 1) flagged = true;
+      else if (it.c1 && cur.c1[k] > Math.ceil(totC1 / K)) flagged = true;
+      else if (it.c2 && cur.c2[k] > Math.ceil(totC2 / K)) flagged = true;
+      else if (it.c3 && cur.c3[k] > Math.ceil(totC3 / K)) flagged = true;
+      else {
+        for (let j = 0; j < M; j++) {
+          if (it.kw[j] && cur.kw[j][k] > Math.ceil(kwTot[j] / K)) { flagged = true; break; }
+        }
       }
-      if (bestK !== curK) {
-        grp.forEach(it => st.assign[it.idx] = bestK);
-        st = makeState(st.assign);
-        baseCost = bestTry;
+      if (flagged) kickPool.push(i);
+    }
+    for (let i = kickPool.length - 1; i > 0; i--) {
+      const r = Math.floor(nextRand() * (i + 1));
+      const tmp = kickPool[i]; kickPool[i] = kickPool[r]; kickPool[r] = tmp;
+    }
+    const maxKick = Math.min(3, kickPool.length);
+    for (let ki = 0; ki < maxKick; ki++) {
+      const ci = kickPool[ki];
+      const arr = singleByOGT[items[ci].ogtIdx] || [];
+      if (arr.length >= 2) {
+        const others = arr.filter(x => x !== ci);
+        const pick = others[Math.floor(nextRand() * others.length)];
+        applySwap(cur, ci, pick);
       }
-    });
+    }
+    for (let r = 0; r < 2 && ogtMultiArrs.length > 0; r++) {
+      const arr = ogtMultiArrs[Math.floor(nextRand() * ogtMultiArrs.length)];
+      const i1 = Math.floor(nextRand() * arr.length);
+      let i2 = Math.floor(nextRand() * (arr.length - 1));
+      if (i2 >= i1) i2++;
+      applySwap(cur, arr[i1], arr[i2]);
+    }
+
+    const res = localDescend(cur);
+    const rc = totalCostOf(res);
+    if (rc < bestCost - 1e-4) {
+      bestCost = rc;
+      bestSt = res;
+    }
   }
 
   // 결과 적용 및 기본 배정 유지율 안내
   let stayTotalCnt = 0, baseKeptCnt = 0;
   for (let i = 0; i < N; i++) {
-    students[i].newClassName = newClasses[st.assign[i]];
+    students[i].newClassName = newClasses[bestSt.assign[i]];
     if (!items[i].tr) {
       stayTotalCnt++;
-      if (st.assign[i] === items[i].baseCls) baseKeptCnt++;
+      if (bestSt.assign[i] === items[i].baseCls) baseKeptCnt++;
     }
   }
 
@@ -4332,7 +4718,8 @@ function runAutoAssign(skipHistory = false, moveToBoard = true) {
   if (moveToBoard) switchView('board');
   else renderBoardAll();
   const pct = stayTotalCnt ? Math.round((baseKeptCnt / stayTotalCnt) * 100) : 100;
-  showToast(`기본 석차배정(남+${shiftBoy}/여+${shiftGirl}) ${baseKeptCnt}/${stayTotalCnt}명(${pct}%) 유지 · 특수/생활/부진/전출 최소 조정 완료!`);
+  const kwMsg = totKwAny > 0 || totOtherNote > 0 ? '·비고키워드' : '';
+  showToast(`석차구간 보호·동명이인 분리 완료! (기본배정 ${baseKeptCnt}/${stayTotalCnt}명 ${pct}% 유지 · 특수/생활/부진/전출${kwMsg} 균형)`);
 }
 
 /* =========================================================================
@@ -4598,6 +4985,7 @@ function renderMatrix(diag) {
   const table = document.getElementById('matrixTable');
   const oldClasses = getOldClasses();
   const newClasses = getNewClasses();
+  const kwListForBoard = getNoteKeywordsList();
 
   if (!students.length || !students.some(s => s.newClassName)) {
     table.innerHTML = `<tr><td style="padding:40px; font-size:15px; color:#64748b; line-height:1.8;">
@@ -4647,9 +5035,14 @@ function renderMatrix(diag) {
           const isViol = diag.violatedStudentKeys.has(st.key) ? 'rule-violated' : '';
           const tags = [st.c1 ? '특수(1)' : '', st.c2 ? '생활(2)' : '', st.c3 ? '부진(3)' : '', st.transfer ? '전출예정' : ''].filter(Boolean).join(', ');
           const notes = [st.note1, st.note2, st.note3].filter(Boolean).join(' / ');
+          const kwMatch = matchStudentNoteKeywords(st, kwListForBoard);
+          const noteDotHtml = kwMatch.hasKw
+            ? '<span class="note-dot" title="지정 비고 키워드 해당"></span>'
+            : (kwMatch.hasOther ? '<span class="note-dot other" title="기타 비고 기재"></span>' : '');
           const title = `${st.name} (${st.oldClassName} ${st.oldNum}번 / ${st.gender}${tags ? ' / ' + tags : ''}${notes ? ' / ' + notes : ''})`;
           html += `
             <div class="postit mode-vert ${isSel} ${isDup} ${isViol}" style="${getPostitStyle(st)}" title="${title}" onclick="onPostitClick(event, '${st.id}')">
+              ${noteDotHtml}
               ${st.transfer ? '<span class="transfer-tag">전출</span>' : ''}
               <span class="postit-name">${st.name}</span>
               <span class="postit-rank">${st.rankInOld || '-'}등</span>
@@ -4685,7 +5078,21 @@ function renderMatrix(diag) {
 function renderSummary(diag) {
   const container = document.getElementById('summaryCards');
   const newClasses = getNewClasses();
+  const kwList = getNoteKeywordsList();
+  const balOther = getBalanceOtherNotes();
   container.style.gridTemplateColumns = `repeat(${Math.max(1, newClasses.length)}, 1fr)`;
+
+  // 전체 학년에서 실제 1명 이상 감지된 키워드만 요약 카드에 표시 (불필요한 공간 차지 방지)
+  const activeKwIndices = [];
+  let gradeOtherCnt = 0;
+  kwList.forEach((_, j) => {
+    const cnt = students.filter(s => matchStudentNoteKeywords(s, kwList).flags[j] === 1).length;
+    if (cnt > 0) activeKwIndices.push(j);
+  });
+  if (balOther) {
+    gradeOtherCnt = students.filter(s => matchStudentNoteKeywords(s, kwList).hasOther).length;
+  }
+  const showKwStrip = activeKwIndices.length > 0 || gradeOtherCnt > 0;
 
   container.innerHTML = newClasses.map((nc, idx) => {
     const band = idx % 2 === 0 ? 'nc-even' : 'nc-odd';
@@ -4701,6 +5108,19 @@ function renderSummary(diag) {
     const groups = diag.sameName[nc]?.groups || [];
     const dupText = groups.length ? `⚠️ ${groups.map(a => a.join('·')).join(', ')}` : '✅ 동명이인 없음';
     const viols = diag.ruleViolationsByClass[nc] || [];
+
+    let kwStripHtml = '';
+    if (showKwStrip) {
+      const pills = activeKwIndices.map(j => {
+        const kCnt = list.filter(s => matchStudentNoteKeywords(s, kwList).flags[j] === 1).length;
+        return `<span class="sc-kw-pill">${kwList[j]}:${kCnt}</span>`;
+      });
+      if (gradeOtherCnt > 0) {
+        const oCnt = list.filter(s => matchStudentNoteKeywords(s, kwList).hasOther).length;
+        pills.push(`<span class="sc-kw-pill other">비고:${oCnt}</span>`);
+      }
+      kwStripHtml = `<div class="sc-kw-row">${pills.join('')}</div>`;
+    }
 
     return `
       <div class="summary-card ${band}">
@@ -4718,6 +5138,7 @@ function renderSummary(diag) {
           <div class="sc-sp-total" title="특수·생활·부진 중 1개 이상 해당 학생 수(실인원) / 항목 합계(연인원)">특·생·부 ${spUnique}명(합${spSum})</div>
           <div class="sc-dup ${groups.length ? '' : 'none'}" title="${dupText}">${dupText}</div>
         </div>
+        ${kwStripHtml}
         ${viols.length ? `<div class="sc-rule-err" title="${viols.join(' / ')}">🚨 ${viols.join(' / ')}</div>` : ''}
       </div>`;
   }).join('');
@@ -5547,15 +5968,15 @@ function loadSampleData() {
 
   const boyNames = [
     '강시우','최도윤','장주원','임지후','윤지호','정예준','조하준','한준우',
-    '서건우','신현우','윤하준','임주원','조시우','장지호','한지후','오준우',
-    '이우진','신건우','임지호','김현우','오지후','한주원','서준우','박선우',
-    '김건우','신준우','이현우','박우진','서지후','강서준','최선우','정민준'
+    '서건우','신현우','오태윤','박민준','조시우','김유준','한지후','이서준',
+    '이우진','강민재','박도현','김선우','오은우','한재원','서연우','박지환',
+    '김승우','신은찬','이로운','박준서','서율','강하람','최이안','정시윤'
   ];
   const girlNames = [
     '조하은','서수아','강서현','윤하윤','장민서','임지유','오채원','한윤서',
-    '김수아','신채원','오지유','박소율','최다은','한민서','이지아','서윤서',
-    '이채원','윤서윤','강다은','박수아','최지아','정소율','조서연','장지우',
-    '장서연','윤다은','한지우','서하은','임서윤','오서현','신하윤','조소율'
+    '김수아','신예린','오지안','박소율','최다은','한아린','이지아','서윤아',
+    '이채윤','윤서윤','강다인','박시은','최나은','정소희','조서연','장지우',
+    '장서연','윤유나','한예원','서봄','임하린','오서아','신유주','조아윤'
   ];
 
   const list = [];
@@ -5565,24 +5986,26 @@ function loadSampleData() {
       const bName = boyNames[(oc - 1) * 8 + i], gName = girlNames[(oc - 1) * 8 + i];
       const bGuide = (oc === 1 && i === 0) ? '1,2' : (oc === 2 && i === 0) ? '1,3' : (oc === 3 && i === 3) ? '1' : (oc === 2 && i === 2) ? '2' : (oc === 4 && i === 2) ? '2,3' : (oc === 1 && i === 4) ? '3' : '';
       const gGuide = (oc === 2 && i === 1) ? '1,2' : (oc === 4 && i === 1) ? '1,3' : (oc === 1 && i === 5) ? '2' : (oc === 3 && i === 4) ? '3' : (oc === 1 && i === 6) ? '3' : '';
+      const bNote1 = (i === 1) ? '다문화 가정' : (i === 3 && oc <= 2) ? '교육복지 대상' : (i === 5 && oc === 1) ? '학부모예민' : (i === 6 && oc === 2) ? '알레르기 주의' : '';
+      const gNote1 = (i === 2 && oc >= 3) ? '교육복지 대상' : (i === 3 && oc <= 2) ? '학부모예민(상담 주의)' : (i === 4 && oc === 4) ? '교우관계 세심 관찰' : '';
       list.push({
         id: `smp_b_${oc}_${i}`, oldClassName: ocName, oldNum: i + 1, name: bName, gender: '남',
         evals: [80, 85, 90], score: Math.floor(210 + Math.random() * 80), rankInOld: 0,
         transfer: (oc === 1 && i === 7) || (oc === 3 && i === 6),
-        ...parseGuideFlags(bGuide), note1: '', note2: '', note3: '', key: `${ocName}_${i + 1}_${bName}`, newClassName: ''
+        ...parseGuideFlags(bGuide), note1: bNote1, note2: '', note3: '', key: `${ocName}_${i + 1}_${bName}`, newClassName: ''
       });
       list.push({
         id: `smp_g_${oc}_${i}`, oldClassName: ocName, oldNum: i + 9, name: gName, gender: '여',
         evals: [80, 85, 90], score: Math.floor(210 + Math.random() * 80), rankInOld: 0,
         transfer: (oc === 2 && i === 7) || (oc === 4 && i === 7),
-        ...parseGuideFlags(gGuide), note1: '', note2: '', note3: '', key: `${ocName}_${i + 9}_${gName}`, newClassName: ''
+        ...parseGuideFlags(gGuide), note1: gNote1, note2: '', note3: '', key: `${ocName}_${i + 9}_${gName}`, newClassName: ''
       });
     }
   }
 
   students = list;
   separateRules = [{ id: 1, s1Key: '2학년 1반_1_강시우', s2Key: '2학년 1반_2_최도윤', reason: '교사 요청(분반)' }];
-  togetherRules = [{ id: 2, s1Key: '2학년 2반_9_김수아', s2Key: '2학년 2반_10_신채원', reason: '학부모 요청(쌍생아 합반)' }];
+  togetherRules = [{ id: 2, s1Key: '2학년 2반_9_김수아', s2Key: '2학년 3반_9_이채윤', reason: '학부모 요청(쌍생아 합반)' }];
   computeRanksInOldClass();
   renderUploadStatus();
   showToast('샘플 데이터(64명)를 불러왔습니다. 신반(가~라반) 확인 후 [기초 분반작업]을 눌러보세요!');
@@ -5600,6 +6023,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderClassInfoTable();
   renderUploadStatus();
   toggleGenderStartInputs();
+  renderNoteKeywordPreview();
 });
 </script>
 </body>
